@@ -46,8 +46,18 @@ public class Robot : MonoBehaviour
 
     private void OnDataTrackPublished(RemoteDataTrack track)
     {
-        if (track.Info.Name != _trackName) return;
-        if (_stream != null) return;
+        Debug.Log($"Robot: data track published — name='{track.Info.Name}' from {track.PublisherIdentity}");
+
+        if (track.Info.Name != _trackName)
+        {
+            Debug.Log($"Robot: ignoring data track '{track.Info.Name}' (expecting '{_trackName}')");
+            return;
+        }
+        if (_stream != null)
+        {
+            Debug.Log($"Robot: already subscribed to a '{_trackName}' track, ignoring duplicate from {track.PublisherIdentity}");
+            return;
+        }
 
         _stream = track.Subscribe();
         Debug.Log($"Robot: subscribed to data track '{track.Info.Name}' from {track.PublisherIdentity}");
