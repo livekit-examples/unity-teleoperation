@@ -1,16 +1,85 @@
+using System.Collections;
+using LiveKit;
 using UnityEngine;
 
 public class Robot : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private TokenSourceComponent _tokenSource;
+    [SerializeField] private Transform _target;
+    [SerializeField] private string _trackName = "pose";
+
+    private Room _room;
+    private DataTrackStream _stream;
+    private Vector3 _pendingPosition;
+    private Quaternion _pendingRotation;
+    private bool _hasPending;
+
+    IEnumerator Start()
     {
-        
+        if (_tokenSource == null)
+        {
+            Debug.LogError("Robot: TokenSource is not assigned.");
+            yield break;
+        }
+
+        var fetch = _tokenSource.FetchConnectionDetails();
+        yield return fetch;
+        if (fetch.IsError)
+        {
+            Debug.LogError($"Robot: failed to fetch connection details: {fetch.Exception}");
+            yield break;
+        }
+        var details = fetch.Result;
+
+        _room = new Room();
+        var connect = _room.Connect(details.ServerUrl, details.ParticipantToken, new RoomOptions());
+        yield return connect;
+        if (connect.IsError)
+        {
+            Debug.LogError("Robot: failed to connect to room.");
+            yield break;
+        }
+        Debug.Log($"Robot: connected as {_room.LocalParticipant.Identity}");
+
+        _room.DataTrackPublished += OnDataTrackPublished;
     }
 
-    // Update is called once per frame
+    private void OnDataTrackPublished(RemoteDataTrack track)
+    {
+        if (track.Info.Name != _trackName) return;
+        if (_stream != null) return;
+
+        _stream = track.Subscribe();
+        Debug.Log($"Robot: subscribed to data track '{track.Info.Name}' from {track.PublisherIdentity}");
+        StartCoroutine(ReadLoop(_stream));
+    }
+
+    private IEnumerator ReadLoop(DataTrackStream stream)
+    {
+        while (!stream.IsEos)
+        {
+            var read = stream.ReadFrame();
+            yield return read;
+            if (!read.IsCurrentReadDone) continue;
+            if (PoseCodec.TryDecode(read.Frame.Payload, out var p, out var r))
+            {
+                _pendingPosition = p;
+                _pendingRotation = r;
+                _hasPending = true;
+            }
+        }
+    }
+
     void Update()
     {
-        
+        if (!_hasPending || _target == null) return;
+        _target.SetPositionAndRotation(_pendingPosition, _pendingRotation);
+    }
+
+    void OnDestroy()
+    {
+        if (_room != null) _room.DataTrackPublished -= OnDataTrackPublished;
+        _stream?.Close();
+        _room?.Disconnect();
     }
 }

@@ -1,0 +1,72 @@
+using System.Collections;
+using LiveKit;
+using UnityEngine;
+
+public class Teleoperator : MonoBehaviour
+{
+    [SerializeField] private TokenSourceComponent _tokenSource;
+    [SerializeField] private Transform _source;
+    [SerializeField] private string _trackName = "pose";
+
+    private Room _room;
+    private LocalDataTrack _track;
+
+    IEnumerator Start()
+    {
+        if (_tokenSource == null)
+        {
+            Debug.LogError("Teleoperator: TokenSource is not assigned.");
+            yield break;
+        }
+
+        var fetch = _tokenSource.FetchConnectionDetails();
+        yield return fetch;
+        if (fetch.IsError)
+        {
+            Debug.LogError($"Teleoperator: failed to fetch connection details: {fetch.Exception}");
+            yield break;
+        }
+        var details = fetch.Result;
+
+        _room = new Room();
+        var connect = _room.Connect(details.ServerUrl, details.ParticipantToken, new RoomOptions());
+        yield return connect;
+        if (connect.IsError)
+        {
+            Debug.LogError("Teleoperator: failed to connect to room.");
+            yield break;
+        }
+        Debug.Log($"Teleoperator: connected as {_room.LocalParticipant.Identity}");
+
+        var publish = _room.LocalParticipant.PublishDataTrack(_trackName);
+        yield return publish;
+        if (publish.IsError)
+        {
+            Debug.LogError($"Teleoperator: failed to publish data track: {publish.Error.Message}");
+            yield break;
+        }
+        _track = publish.Track;
+        Debug.Log($"Teleoperator: published data track '{_track.Info.Name}'");
+    }
+
+    void Update()
+    {
+        if (_track == null || _source == null) return;
+
+        var payload = PoseCodec.Encode(_source.position, _source.rotation);
+        try
+        {
+            _track.TryPush(new DataTrackFrame(payload));
+        }
+        catch (PushFrameError e)
+        {
+            Debug.LogWarning($"Teleoperator: TryPush failed: {e.Message}");
+        }
+    }
+
+    void OnDestroy()
+    {
+        try { _track?.Unpublish(); } catch { }
+        _room?.Disconnect();
+    }
+}
