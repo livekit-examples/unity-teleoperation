@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 75374298}
   - component: {fileID: 75374297}
-  - component: {fileID: 75374296}
   - component: {fileID: 75374299}
   m_Layer: 0
   m_Name: Main Camera
@@ -138,14 +137,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &75374296
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75374295}
-  m_Enabled: 1
 --- !u!20 &75374297
 Camera:
   m_ObjectHideFlags: 0
@@ -1218,7 +1209,7 @@ GameObject:
   - component: {fileID: 850044724}
   - component: {fileID: 850044723}
   m_Layer: 5
-  m_Name: AR-TeleoperatorButton
+  m_Name: ARTeleoperatorButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1548,9 +1539,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3492f0a7fe0914aef98f7d34723d05a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
-  _teleoperatorScene: Teleoperator
-  _arTeleoperatorScene: AR-Teleoperator
-  _robotScene: Robot
+  _teleoperatorScene:
+    _sceneAsset: {fileID: 102900000, guid: 99c9720ab356a0642a771bea13969a05, type: 3}
+    _sceneName: VirtualTeleoperator
+  _arTeleoperatorScene:
+    _sceneAsset: {fileID: 102900000, guid: 246ffbe6faf1a43a0b3cb3a0f450eaf1, type: 3}
+    _sceneName: AR-Teleoperator
+  _robotScene:
+    _sceneAsset: {fileID: 102900000, guid: 04cd1e59f2665405999e476665bafc36, type: 3}
+    _sceneName: Robot
 --- !u!1 &1459606252
 GameObject:
   m_ObjectHideFlags: 0
@@ -1856,7 +1853,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: AR-Teleoperator
+  m_text: AR Teleoperator
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

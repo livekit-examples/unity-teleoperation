@@ -49,6 +49,33 @@ public class Teleoperator : MonoBehaviour
         }
         _track = publish.Track;
         Debug.Log($"Teleoperator: published data track '{_track.Info.Name}'");
+
+        _room.ParticipantConnected += OnParticipantConnected;
+    }
+
+    private void OnParticipantConnected(Participant participant)
+    {
+        Debug.Log($"Teleoperator: participant '{participant.Identity}' joined, republishing data track.");
+        StartCoroutine(RepublishTrack());
+    }
+
+    private IEnumerator RepublishTrack()
+    {
+        if (_track != null)
+        {
+            _track.Unpublish();
+            _track = null;
+        }
+
+        var publish = _room.LocalParticipant.PublishDataTrack(_trackName);
+        yield return publish;
+        if (publish.IsError)
+        {
+            Debug.LogError($"Teleoperator: failed to republish data track: {publish.Error.Message}");
+            yield break;
+        }
+        _track = publish.Track;
+        Debug.Log($"Teleoperator: republished data track '{_track.Info.Name}'");
     }
 
     void Update()
@@ -68,6 +95,7 @@ public class Teleoperator : MonoBehaviour
 
     void OnDestroy()
     {
+        if (_room != null) _room.ParticipantConnected -= OnParticipantConnected;
         try { _track?.Unpublish(); } catch { }
         _room?.Disconnect();
     }

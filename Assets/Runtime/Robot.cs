@@ -15,6 +15,8 @@ public class Robot : MonoBehaviour
     private Room _room;
     private DataTrackStream _stream;
 
+    public Room Room => _room;
+
     private Vector3 _pendingPosition;
     private Quaternion _pendingRotation;
     private bool _hasPending;
@@ -71,8 +73,8 @@ public class Robot : MonoBehaviour
         }
         if (_stream != null)
         {
-            Debug.Log($"Robot: already subscribed to a '{_trackName}' track, ignoring duplicate from {track.PublisherIdentity}");
-            return;
+            Debug.Log($"Robot: replacing existing '{_trackName}' stream with new publication from {track.PublisherIdentity}");
+            _stream.Close();
         }
 
         _stream = track.Subscribe();
