@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "mcp__ide__getDiagnostics",
-      "Bash(dotnet build *)"
+      "Bash(dotnet build *)",
+      "Bash(mv /Users/maxheimbrock/dev/unity/Teleoperation/Library/PackageCache/com.unity.xr.arcore@a8637e6ab6bf/Tests /Users/maxheimbrock/dev/unity/Teleoperation/Library/PackageCache/com.unity.xr.arcore@a8637e6ab6bf/Tests~)",
+      "Bash(rm -f /Users/maxheimbrock/dev/unity/Teleoperation/Library/PackageCache/com.unity.xr.arcore@a8637e6ab6bf/Tests.meta)"
     ]
   }
 }

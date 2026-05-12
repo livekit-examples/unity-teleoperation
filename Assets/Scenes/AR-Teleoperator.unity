@@ -588,7 +588,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_SerializedLibrary: {fileID: 11400000, guid: 89d9582f1bbe24a99a2c969bc5d47d23, type: 2}
+  m_SerializedLibrary: {fileID: 11400000, guid: f1e6f6469dacb43dab3c0fd2ab1f3c36, type: 2}
   m_MaxNumberOfMovingImages: 0
   m_TrackedImagePrefab: {fileID: 7043672383715809080, guid: 09f24050db978432dbd08eeab1bcd01d, type: 3}
 --- !u!1 &1246253470
@@ -717,7 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MarkerSender
   _teleoperator: {fileID: 904453073}
   _topic: marker-anchor
-  _manager: {fileID: 1181761272}
+  _manager: {fileID: 0}
   _imageName: one
   _follow: 1
   _mockMarker: {fileID: 2113726484}

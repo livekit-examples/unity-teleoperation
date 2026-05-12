@@ -515,7 +515,7 @@ MonoBehaviour:
   _width: 1000
   _height: 1000
   _trackName: robot-camera
-  _maxBitrate: 1000000
+  _maxBitrate: 512000
   _maxFramerate: 30
 --- !u!1 &616893000
 GameObject:

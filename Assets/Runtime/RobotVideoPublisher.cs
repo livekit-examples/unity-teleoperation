@@ -52,7 +52,7 @@ public class RobotVideoPublisher : MonoBehaviour
 
         var options = new TrackPublishOptions
         {
-            VideoCodec = VideoCodec.Vp8,
+            VideoCodec = VideoCodec.H265,
             VideoEncoding = new VideoEncoding { MaxBitrate = _maxBitrate, MaxFramerate = _maxFramerate },
             Simulcast = false,
             Source = TrackSource.SourceCamera,
