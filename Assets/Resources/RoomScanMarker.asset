@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: RoomScanMarker
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5443421376566503392
+  m_GuidHigh: 3838174414049409921
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 4706455000980467344
+      m_GuidHigh: 5268034651356384147
+    m_SerializedTextureGuid:
+      m_GuidLow: 8407877362318434335
+      m_GuidHigh: 9965315757663590792
+    m_Size: {x: 0.21, y: 0.21}
+    m_SpecifySize: 1
+    m_Name: one
+    m_Texture: {fileID: 0}
