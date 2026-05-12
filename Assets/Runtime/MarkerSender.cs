@@ -1,16 +1,39 @@
 using System.Collections;
 using LiveKit;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
 
+[RequireComponent(typeof(MarkerPoseEmitter))]
 public class MarkerSender : MonoBehaviour
 {
     [SerializeField] private Teleoperator _teleoperator;
     [SerializeField] private string _topic = "marker-anchor";
 
+    [SerializeField] private ARTrackedImageManager _manager;
+    [SerializeField] private string _imageName = "Marker";
+    [SerializeField] private bool _follow = true;
+    [SerializeField] private Transform _mockMarker;
+
+    private MarkerPoseEmitter _emitter;
     private Room _room;
     private Vector3 _lastPosition;
     private Quaternion _lastRotation;
     private bool _hasLast;
+
+    void Awake() => _emitter = GetComponent<MarkerPoseEmitter>();
+
+    void OnEnable()
+    {
+        if (_manager == null) _manager = FindAnyObjectByType<ARTrackedImageManager>();
+        if (_manager != null) _manager.trackablesChanged.AddListener(OnTrackablesChanged);
+    }
+
+    void OnDisable()
+    {
+        if (_manager != null) _manager.trackablesChanged.RemoveListener(OnTrackablesChanged);
+    }
 
     IEnumerator Start()
     {
@@ -23,6 +46,41 @@ public class MarkerSender : MonoBehaviour
 
         _room = _teleoperator.Room;
         _room.ParticipantConnected += OnParticipantConnected;
+    }
+
+    void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            MockDetect();
+    }
+
+    public void MockDetect()
+    {
+        if (_mockMarker == null)
+        {
+            Debug.LogWarning($"{nameof(MarkerSender)}: MockDetect called but _mockMarker is not assigned.");
+            return;
+        }
+        Debug.Log($"{nameof(MarkerSender)}: mock-detected '{_mockMarker.name}' at {_mockMarker.position}");
+        Send(_mockMarker.position, _mockMarker.rotation);
+    }
+
+    private void OnTrackablesChanged(ARTrackablesChangedEventArgs<ARTrackedImage> args)
+    {
+        foreach (var img in args.added) TryApply(img);
+        foreach (var img in args.updated) TryApply(img);
+    }
+
+    private void TryApply(ARTrackedImage image)
+    {
+        if (image.referenceImage.name != _imageName) return;
+        if (image.trackingState != TrackingState.Tracking) return;
+
+        Debug.Log($"{nameof(MarkerSender)}: detected '{_imageName}' at {image.transform.position}");
+        Send(image.transform.position, image.transform.rotation);
+
+        if (!_follow && _manager != null)
+            _manager.trackablesChanged.RemoveListener(OnTrackablesChanged);
     }
 
     public void Send(Vector3 position, Quaternion rotation)
@@ -41,6 +99,8 @@ public class MarkerSender : MonoBehaviour
         var payload = PoseCodec.Encode(position, rotation);
         room.LocalParticipant.PublishData(payload, destination_identities: null, reliable: true, topic: _topic);
         Debug.Log($"{nameof(MarkerSender)}: sent marker pose on topic '{_topic}' at {position}.");
+
+        _emitter.Emit(position, rotation);
     }
 
     private void OnParticipantConnected(Participant participant)
