@@ -10,6 +10,9 @@ public class Robot : MonoBehaviour
 
     private Room _room;
     private DataTrackStream _stream;
+
+    public Room Room => _room;
+
     private Vector3 _pendingPosition;
     private Quaternion _pendingRotation;
     private bool _hasPending;

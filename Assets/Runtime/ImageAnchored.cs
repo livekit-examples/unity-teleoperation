@@ -9,6 +9,7 @@ public class ImageAnchored : MonoBehaviour
     [SerializeField] private string _imageName = "Marker";
     [SerializeField] private bool _follow = true;
     [SerializeField] private Transform _mockMarker;
+    [SerializeField] private MarkerSender _markerSender;
 
     void OnEnable()
     {
@@ -41,6 +42,8 @@ public class ImageAnchored : MonoBehaviour
         transform.SetPositionAndRotation(image.transform.position, image.transform.rotation);
         Debug.Log($"{nameof(ImageAnchored)}: snapped to '{_imageName}' at {image.transform.position}");
 
+        if (_markerSender != null) _markerSender.Send(image.transform.position, image.transform.rotation);
+
         if (!_follow) _manager.trackablesChanged.RemoveListener(OnChanged);
     }
 
@@ -59,5 +62,7 @@ public class ImageAnchored : MonoBehaviour
         }
         transform.SetPositionAndRotation(_mockMarker.position, _mockMarker.rotation);
         Debug.Log($"{nameof(ImageAnchored)}: mock-snapped to '{_mockMarker.name}' at {_mockMarker.position}");
+
+        if (_markerSender != null) _markerSender.Send(_mockMarker.position, _mockMarker.rotation);
     }
 }

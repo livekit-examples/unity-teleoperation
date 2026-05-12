@@ -11,6 +11,8 @@ public class Teleoperator : MonoBehaviour
     private Room _room;
     private LocalDataTrack _track;
 
+    public Room Room => _room;
+
     IEnumerator Start()
     {
         if (_tokenSource == null)
