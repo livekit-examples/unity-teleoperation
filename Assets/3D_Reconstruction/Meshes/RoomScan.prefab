@@ -24,14 +24,72 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2485119195277823197}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.61988217, y: 0, z: 0, w: 0.78469497}
+  m_LocalRotation: {x: 0.6198817, y: 0, z: 0, w: 0.78469527}
   m_LocalPosition: {x: 0.12, y: 0.526, z: 0.009}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7201903491236616842}
   - {fileID: 3968593513477712375}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 76.615, y: 0, z: 0}
+--- !u!1 &3952188508257658882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7201903491236616842}
+  - component: {fileID: 1445677878872992487}
+  m_Layer: 0
+  m_Name: RoomSplat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7201903491236616842
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3952188508257658882}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.11086467, y: 0.61366427, z: 0.77682376, w: -0.087579295}
+  m_LocalPosition: {x: 0.16299999, y: 0.42078787, z: -0.85686636}
+  m_LocalScale: {x: 1, y: 1, z: -1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2735547836297739240}
+  m_LocalEulerAnglesHint: {x: 0, y: -16.244, z: 180}
+--- !u!114 &1445677878872992487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3952188508257658882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce0eaa90dbf24670a230447dc3ec09f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gsplat::Gsplat.GsplatRenderer
+  GsplatAsset: {fileID: 4599839170941234424, guid: c6f859b3ace994ad19523c9edaa45ec0, type: 3}
+  SHDegree: 3
+  RenderOrder: 0
+  Brightness: 1
+  SplatDownscaleFactor: 0
+  GammaToLinear: 0
+  AsyncUpload: 0
+  RenderBeforeUploadComplete: 1
+  CutoutsUpdateBounds: 1
+  SortMode: 0
+  SortRefreshRate: 1
+  CutoutsRefreshRate: 1
+  m_assetGuid: c6f859b3ace994ad19523c9edaa45ec0
 --- !u!1 &4427424654990688467
 GameObject:
   m_ObjectHideFlags: 0
@@ -49,7 +107,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3968593513477712375
 Transform:
   m_ObjectHideFlags: 0
