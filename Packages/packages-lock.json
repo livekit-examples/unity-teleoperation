@@ -290,6 +290,15 @@
       },
       "hash": "528ff628259edbde9b8a8d4dc51aba98dadd3f5a"
     },
+    "wu.yize.gsplat": {
+      "version": "git@github.com:wuyize25/gsplat-unity.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.mathematics": "1.3.2"
+      },
+      "hash": "d5b425a7862f461b85fff7ac885c131199083a27"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
