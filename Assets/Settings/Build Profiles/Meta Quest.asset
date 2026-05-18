@@ -191,10 +191,6 @@ MonoBehaviour:
         type: 3}'
     - line: '|   - {fileID: 11400000, guid: b582aa4d4e4ff40cc81d5392ed3c8e04, type:
         2}'
-    - line: '|   - {fileID: 4375616049672736583, guid: 96a7a542dcc124d8a8d747b77cba4554,
-        type: 2}'
-    - line: '|   - {fileID: -797360244023853437, guid: 07b89427719c84a73a9e993b17dc51c9,
-        type: 2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   m_HolographicPauseOnTrackingLoss: 1'
@@ -1042,7 +1038,7 @@ MonoBehaviour:
         m_ExportAsGoogleAndroidProject: 0
         m_DebugSymbolLevel: 1
         m_DebugSymbolFormat: 5
-        m_CurrentDeploymentTargetId: __builtin__target_default
+        m_CurrentDeploymentTargetId: 2G0YC5ZHB201YK
         m_BuildType: 2
         m_LinkTimeOptimization: 0
         m_BuildAppBundle: 0
