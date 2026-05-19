@@ -18,7 +18,7 @@
     "com.unity.xr.arfoundation": "6.3.4",
     "com.unity.xr.arkit": "6.3.4",
     "com.unity.xr.openxr": "1.16.1",
-    "io.livekit.livekit-sdk": "git@github.com:livekit/client-sdk-unity.git",
+    "io.livekit.livekit-sdk": "file:/Users/maxheimbrock/dev/unity/client-sdk-unity",
     "wu.yize.gsplat": "git@github.com:wuyize25/gsplat-unity.git",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",

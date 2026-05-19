@@ -358,13 +358,12 @@
       "url": "https://packages.unity.com"
     },
     "io.livekit.livekit-sdk": {
-      "version": "git@github.com:livekit/client-sdk-unity.git",
+      "version": "file:/Users/maxheimbrock/dev/unity/client-sdk-unity",
       "depth": 0,
-      "source": "git",
+      "source": "local",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
-      },
-      "hash": "528ff628259edbde9b8a8d4dc51aba98dadd3f5a"
+      }
     },
     "wu.yize.gsplat": {
       "version": "git@github.com:wuyize25/gsplat-unity.git",
