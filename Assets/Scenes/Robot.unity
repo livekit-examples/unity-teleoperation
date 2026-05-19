@@ -390,7 +390,7 @@ Transform:
   m_GameObject: {fileID: 456450119}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.03, y: 0, z: 0}
+  m_LocalPosition: {x: -0.0315, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -481,7 +481,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 110
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -513,11 +513,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RobotVideoPublisher
   _robot: {fileID: 1135396814}
   _camera: {fileID: 456450123}
-  _width: 1000
-  _height: 1000
+  _width: 1280
+  _height: 720
   _trackName: robot-camera-left
   _maxBitrate: 512000
-  _maxFramerate: 30
+  _maxFramerate: 60
 --- !u!1 &616893000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1030,7 +1030,7 @@ Transform:
   m_GameObject: {fileID: 2036361979}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03, y: 0, z: 0}
+  m_LocalPosition: {x: 0.0315, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1050,11 +1050,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RobotVideoPublisher
   _robot: {fileID: 1135396814}
   _camera: {fileID: 2036361984}
-  _width: 1000
-  _height: 1000
+  _width: 1280
+  _height: 720
   _trackName: robot-camera-right
   _maxBitrate: 512000
-  _maxFramerate: 30
+  _maxFramerate: 60
 --- !u!114 &2036361982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1140,7 +1140,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 110
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
