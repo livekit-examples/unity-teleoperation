@@ -371,7 +371,6 @@ GameObject:
   m_Component:
   - component: {fileID: 456450120}
   - component: {fileID: 456450123}
-  - component: {fileID: 456450122}
   - component: {fileID: 456450121}
   - component: {fileID: 456450124}
   m_Layer: 0
@@ -440,14 +439,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &456450122
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456450119}
-  m_Enabled: 1
 --- !u!20 &456450123
 Camera:
   m_ObjectHideFlags: 0
