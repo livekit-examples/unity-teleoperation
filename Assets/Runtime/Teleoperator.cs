@@ -31,7 +31,11 @@ public class Teleoperator : MonoBehaviour
         var details = fetch.Result;
 
         _room = new Room();
-        var connect = _room.Connect(details.ServerUrl, details.ParticipantToken, new RoomOptions());
+        // Adaptive stream downsamples subscribed video to the renderer's perceived
+        // on-screen size. On the video sphere that footprint reads as small, so the
+        // server sends a low simulcast layer. Disable it to always get full resolution.
+        var roomOptions = new RoomOptions { AdaptiveStream = false };
+        var connect = _room.Connect(details.ServerUrl, details.ParticipantToken, roomOptions);
         yield return connect;
         if (connect.IsError)
         {
