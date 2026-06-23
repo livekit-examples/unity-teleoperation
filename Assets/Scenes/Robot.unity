@@ -357,8 +357,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1627932780}
-  - {fileID: 456450120}
-  - {fileID: 2036361980}
+  - {fileID: 1970491012}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &456450119
@@ -388,12 +387,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 456450119}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.0315, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 102140853}
+  m_Father: {fileID: 1970491012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &456450121
 MonoBehaviour:
@@ -472,7 +471,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 110
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -504,8 +503,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RobotVideoPublisher
   _robot: {fileID: 1135396814}
   _camera: {fileID: 456450123}
-  _width: 1280
-  _height: 720
+  _width: 1920
+  _height: 1080
   _trackName: robot-camera-left
   _maxBitrate: 512000
   _maxFramerate: 60
@@ -686,7 +685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarkerReceiver
   _source: {fileID: 1135396816}
-  _target: {fileID: 2004697739}
+  _target: {fileID: 0}
 --- !u!4 &905504879
 Transform:
   m_ObjectHideFlags: 0
@@ -930,68 +929,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4401751911863243980, guid: 09f24050db978432dbd08eeab1bcd01d, type: 3}
   m_PrefabInstance: {fileID: 1627932779}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2004697738
-PrefabInstance:
+--- !u!1 &1970491011
+GameObject:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2485119195277823197, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_Name
-      value: RoomScan
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.526
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.009
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.78469497
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.61988217
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
---- !u!4 &2004697739 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2735547836297739240, guid: f42a523587c9a4ed9825629a94b61724, type: 3}
-  m_PrefabInstance: {fileID: 2004697738}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1970491012}
+  m_Layer: 0
+  m_Name: ZedMini
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1970491012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970491011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 456450120}
+  - {fileID: 2036361980}
+  m_Father: {fileID: 102140853}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2005604266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2005604268}
+  - component: {fileID: 2005604267}
+  m_Layer: 0
+  m_Name: Splat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2005604267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005604266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce0eaa90dbf24670a230447dc3ec09f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gsplat::Gsplat.GsplatRenderer
+  GsplatAsset: {fileID: 4599839170941234424, guid: c6f859b3ace994ad19523c9edaa45ec0, type: 3}
+  SHDegree: 3
+  RenderOrder: 0
+  Brightness: 1
+  SplatDownscaleFactor: 0
+  GammaToLinear: 0
+  AsyncUpload: 0
+  RenderBeforeUploadComplete: 1
+  CutoutsUpdateBounds: 1
+  SortMode: 0
+  SortRefreshRate: 1
+  CutoutsRefreshRate: 1
+  m_assetGuid: c6f859b3ace994ad19523c9edaa45ec0
+--- !u!4 &2005604268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005604266}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.31, z: 0}
+  m_LocalScale: {x: 1, y: -1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2036361979
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,12 +1047,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2036361979}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.0315, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 102140853}
+  m_Father: {fileID: 1970491012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2036361981
 MonoBehaviour:
@@ -1041,8 +1068,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RobotVideoPublisher
   _robot: {fileID: 1135396814}
   _camera: {fileID: 2036361984}
-  _width: 1280
-  _height: 720
+  _width: 1920
+  _height: 1080
   _trackName: robot-camera-right
   _maxBitrate: 512000
   _maxFramerate: 60
@@ -1131,7 +1158,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 110
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1158,5 +1185,5 @@ SceneRoots:
   - {fileID: 102140853}
   - {fileID: 1135396815}
   - {fileID: 905504879}
-  - {fileID: 2004697738}
   - {fileID: 1547972422}
+  - {fileID: 2005604268}

@@ -18,10 +18,11 @@ MonoBehaviour:
   _sandboxId: test1-x6vz7u
   _endpointUrl: 
   _endpointHeaders: []
-  _roomName: Teleoperation
+  _roomName: teleoperation
   _participantName: 
   _participantIdentity: 
   _participantMetadata: 
   _participantAttributes: []
   _agentName: 
   _agentMetadata: 
+  _agentDeployment: 

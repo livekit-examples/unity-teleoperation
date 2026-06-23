@@ -4,7 +4,8 @@ Shader "URP/RobotVideoSphere"
     {
         _LeftTex     ("Left Eye Video",  2D)    = "black" {}
         _RightTex    ("Right Eye Video", 2D)    = "black" {}
-        _FieldOfView ("Field Of View (vertical, degrees)", Float) = 60.0
+        _FovH        ("Field Of View (horizontal, degrees)", Float) = 102.0
+        _FovV        ("Field Of View (vertical, degrees)",   Float) = 57.0
         _Tint        ("Tint",            Color) = (1, 1, 1, 1)
     }
 
@@ -40,7 +41,8 @@ Shader "URP/RobotVideoSphere"
             CBUFFER_START(UnityPerMaterial)
                 float4 _LeftTex_TexelSize;
                 float4 _RightTex_TexelSize;
-                float  _FieldOfView;
+                float  _FovH;
+                float  _FovV;
                 float4 _Tint;
             CBUFFER_END
 
@@ -79,10 +81,10 @@ Shader "URP/RobotVideoSphere"
                 // Behind the camera: no image data here.
                 if (dir.z <= 0.0) return half4(0, 0, 0, 1);
 
-                // Aspect comes from the texture width/height (Unity fills _TexelSize.zw).
-                float aspect    = _LeftTex_TexelSize.z / max(_LeftTex_TexelSize.w, 1.0);
-                float tanHalfV  = tan(radians(_FieldOfView * 0.5));
-                float tanHalfH  = tanHalfV * aspect;
+                // Use the camera's real per-axis FOV directly. The image plane is
+                // not assumed to match the texture's pixel aspect ratio.
+                float tanHalfH  = tan(radians(_FovH * 0.5));
+                float tanHalfV  = tan(radians(_FovV * 0.5));
 
                 float2 uv = float2(
                     0.5 + 0.5 * (dir.x / dir.z) / tanHalfH,
