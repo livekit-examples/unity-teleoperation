@@ -5,7 +5,8 @@ Shader "URP/RobotVideoSphere"
         _LeftTex     ("Left Eye Video",  2D)    = "black" {}
         _RightTex    ("Right Eye Video", 2D)    = "black" {}
         _FovH        ("Field Of View (horizontal, degrees)", Float) = 102.0
-        _FovV        ("Field Of View (vertical, degrees)",   Float) = 57.0
+        _FovV        ("Field Of View (vertical, degrees, 0 = derive from aspect)", Float) = 0.0
+        _PrincipalOffset ("Principal point offset (uv)", Vector) = (0, 0, 0, 0)
         _Tint        ("Tint",            Color) = (1, 1, 1, 1)
     }
 
@@ -43,6 +44,7 @@ Shader "URP/RobotVideoSphere"
                 float4 _RightTex_TexelSize;
                 float  _FovH;
                 float  _FovV;
+                float4 _PrincipalOffset;
                 float4 _Tint;
             CBUFFER_END
 
@@ -81,15 +83,20 @@ Shader "URP/RobotVideoSphere"
                 // Behind the camera: no image data here.
                 if (dir.z <= 0.0) return half4(0, 0, 0, 1);
 
-                // Use the camera's real per-axis FOV directly. The image plane is
-                // not assumed to match the texture's pixel aspect ratio.
+                // Horizontal FOV is the single source of truth. The vertical FOV is
+                // derived from the texture's aspect ratio so the projection stays
+                // self-consistent for any streamed resolution (assumes square pixels /
+                // a rectilinear image). Set _FovV > 0 to override the derived value.
+                float texAspect = _LeftTex_TexelSize.z / max(_LeftTex_TexelSize.w, 1.0);
                 float tanHalfH  = tan(radians(_FovH * 0.5));
-                float tanHalfV  = tan(radians(_FovV * 0.5));
+                float tanHalfV  = _FovV > 0.0 ? tan(radians(_FovV * 0.5)) : tanHalfH / texAspect;
 
+                // _PrincipalOffset shifts the optical centre (maps to real-camera cx/cy
+                // as (cx/width - 0.5, cy/height - 0.5); also a by-eye vertical calibration).
                 float2 uv = float2(
                     0.5 + 0.5 * (dir.x / dir.z) / tanHalfH,
                     0.5 + 0.5 * (dir.y / dir.z) / tanHalfV
-                );
+                ) + _PrincipalOffset.xy;
 
                 // Outside the camera's frustum on the image plane.
                 if (any(uv < 0.0) || any(uv > 1.0)) return half4(0, 0, 0, 1);

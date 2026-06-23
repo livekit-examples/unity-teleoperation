@@ -7,8 +7,8 @@ public class RobotVideoPublisher : MonoBehaviour
 {
     [SerializeField] private Robot _robot;
     [SerializeField] private Camera _camera;
-    [SerializeField] private int _width = 1280;
-    [SerializeField] private int _height = 720;
+    [SerializeField] private int _width = 1920;
+    [SerializeField] private int _height = 1080;
     [SerializeField] private string _trackName = "robot-camera";
     [SerializeField] private uint _maxBitrate = 1_000_000;
     [SerializeField] private double _maxFramerate = 30;
