@@ -15,7 +15,7 @@ MonoBehaviour:
   _tokenSourceType: 1
   _serverUrl: 
   _token: 
-  _sandboxId: test1-x6vz7u
+  _tokenServerId: test1-xqsb8v
   _endpointUrl: 
   _endpointHeaders: []
   _roomName: teleoperation
