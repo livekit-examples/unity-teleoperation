@@ -56,6 +56,9 @@ public class RobotVideoPublisher : MonoBehaviour
             VideoEncoding = new VideoEncoding { MaxBitrate = _maxBitrate, MaxFramerate = _maxFramerate },
             Simulcast = false,
             Source = TrackSource.SourceCamera,
+            // Without this, libwebrtc's default (Balanced) downscales the encoded
+            // resolution under bandwidth/CPU pressure even with simulcast off.
+            DegradationPreference = DegradationPreference.MaintainResolution,
         };
 
         var publish = _room.LocalParticipant.PublishTrack(_track, options);
