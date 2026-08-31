@@ -9994,12 +9994,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c43fbe585c24e6abdb0765ecef7418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotVideoSphere
-  _teleoperator: {fileID: 1973265659}
+  _teleoperator: {fileID: 0}
   _target: {fileID: 1508342337}
   _leftTrackName: robot-camera-left
   _rightTrackName: robot-camera-right
   _leftTexturePropertyName: _LeftTex
   _rightTexturePropertyName: _RightTex
+  _usePublishedCalibration: 1
 --- !u!1 &1517049723
 GameObject:
   m_ObjectHideFlags: 0
@@ -12572,7 +12573,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1973265660}
-  - component: {fileID: 1973265659}
   - component: {fileID: 1973265658}
   m_Layer: 0
   m_Name: Scripts
@@ -12594,20 +12594,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LiveKit::LiveKit.TokenSourceComponent
   _config: {fileID: 11400000, guid: 8d25162720f3e4ef09c35af0646e9a19, type: 2}
---- !u!114 &1973265659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1973265657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b17129e4b9f9d4bfc80ed05f773431b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teleoperator
-  _tokenSource: {fileID: 1973265658}
-  _trackName: pose
 --- !u!4 &1973265660
 Transform:
   m_ObjectHideFlags: 0
