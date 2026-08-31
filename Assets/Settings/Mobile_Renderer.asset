@@ -39,8 +39,7 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: -5226960926944193558}
-  - {fileID: 2962810365670618976}
-  m_RendererFeatureMap: ea13a506bb1a76b76077a47654041e29
+  m_RendererFeatureMap: ea13a506bb1a76b7
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -82,3 +81,4 @@ MonoBehaviour:
   m_Name: GsplatURPFeature
   m_EditorClassIdentifier: Gsplat::Gsplat.GsplatURPFeature
   m_Active: 1
+  m_hasGsplats: 0

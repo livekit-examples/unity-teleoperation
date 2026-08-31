@@ -5,7 +5,6 @@ using UnityEngine;
 public class Teleoperator : MonoBehaviour
 {
     [SerializeField] private TokenSourceComponent _tokenSource;
-    [SerializeField] private Transform _source;
     [SerializeField] private string _trackName = "pose";
 
     private Room _room;
@@ -84,9 +83,9 @@ public class Teleoperator : MonoBehaviour
 
     void Update()
     {
-        if (_track == null || _source == null) return;
+        if (_track == null) return;
 
-        var payload = PoseCodec.Encode(_source.position, _source.rotation);
+        var payload = PoseCodec.Encode(transform.position, transform.rotation);
         try
         {
             _track.TryPush(new DataTrackFrame(payload));

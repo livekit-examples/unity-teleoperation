@@ -5,10 +5,9 @@ public class FlyCamera : MonoBehaviour
 {
     [SerializeField] private float _moveSpeed = 3f;
     [SerializeField] private float _boostMultiplier = 3f;
-    [SerializeField] private float _lookSensitivity = 0.1f;
+    [SerializeField] private float _lookSensitivity = 0.5f;
     [SerializeField] private bool _requireRightMouseToLook = true;
 
-    [SerializeField] private Transform _focusTarget;
     [SerializeField] private Vector3 _focusOffset = new Vector3(0f, 1f, -3f);
 
     private float _yaw;
@@ -26,11 +25,6 @@ public class FlyCamera : MonoBehaviour
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
         if (keyboard == null) return;
-
-        if (_focusTarget != null && keyboard.fKey.wasPressedThisFrame)
-        {
-            FocusOnTarget();
-        }
 
         if (mouse != null)
         {
@@ -59,14 +53,5 @@ public class FlyCamera : MonoBehaviour
         if (keyboard.leftShiftKey.isPressed) speed *= _boostMultiplier;
 
         transform.Translate(move.normalized * speed * Time.deltaTime, Space.Self);
-    }
-
-    private void FocusOnTarget()
-    {
-        transform.position = _focusTarget.position + _focusOffset;
-        transform.LookAt(_focusTarget);
-        var e = transform.eulerAngles;
-        _yaw = e.y;
-        _pitch = e.x > 180f ? e.x - 360f : e.x;
     }
 }

@@ -5311,7 +5311,7 @@ GameObject:
   - component: {fileID: 934551261}
   - component: {fileID: 934551260}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: LogCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12592,7 +12592,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleoperator
   _tokenSource: {fileID: 1973265658}
-  _source: {fileID: 914842235}
   _trackName: pose
 --- !u!4 &1973265660
 Transform:

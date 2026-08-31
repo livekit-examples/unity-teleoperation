@@ -3,15 +3,11 @@ using LiveKit;
 using LiveKit.Proto;
 using UnityEngine;
 
-[RequireComponent(typeof(MarkerPoseEmitter))]
 public class Robot : MonoBehaviour
 {
     [SerializeField] private TokenSourceComponent _tokenSource;
-    [SerializeField] private Transform _target;
     [SerializeField] private string _trackName = "pose";
-    [SerializeField] private string _markerTopic = "marker-anchor";
 
-    private MarkerPoseEmitter _emitter;
     private Room _room;
     private DataTrackStream _stream;
 
@@ -21,7 +17,6 @@ public class Robot : MonoBehaviour
     private Quaternion _pendingRotation;
     private bool _hasPending;
 
-    void Awake() => _emitter = GetComponent<MarkerPoseEmitter>();
 
     IEnumerator Start()
     {
@@ -51,16 +46,8 @@ public class Robot : MonoBehaviour
         Debug.Log($"Robot: connected as {_room.LocalParticipant.Identity}");
 
         _room.DataTrackPublished += OnDataTrackPublished;
-        _room.DataReceived += OnDataReceived;
     }
 
-    private void OnDataReceived(byte[] data, Participant participant, DataPacketKind kind, string topic)
-    {
-        if (topic != _markerTopic) return;
-        if (!PoseCodec.TryDecode(data, out var position, out var rotation)) return;
-        Debug.Log($"Robot: marker pose received from {participant?.Identity} at {position}.");
-        _emitter.Emit(position, rotation);
-    }
 
     private void OnDataTrackPublished(RemoteDataTrack track)
     {
@@ -100,8 +87,8 @@ public class Robot : MonoBehaviour
 
     void Update()
     {
-        if (!_hasPending || _target == null) return;
-        _target.SetPositionAndRotation(_pendingPosition, _pendingRotation);
+        if (!_hasPending) return;
+        transform.SetPositionAndRotation(_pendingPosition, _pendingRotation);
     }
 
     void OnDestroy()
@@ -109,7 +96,6 @@ public class Robot : MonoBehaviour
         if (_room != null)
         {
             _room.DataTrackPublished -= OnDataTrackPublished;
-            _room.DataReceived -= OnDataReceived;
         }
         _stream?.Close();
         _room?.Disconnect();
