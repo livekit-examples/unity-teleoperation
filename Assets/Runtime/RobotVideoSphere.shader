@@ -1,5 +1,8 @@
 Shader "URP/RobotVideoSphere"
 {
+    // The lens parameters below are normally driven at runtime by RobotVideoSphere.cs
+    // from the calibration the camera publishes; the values authored here are the
+    // fallback when nothing is published (or when that is switched off on the component).
     Properties
     {
         _LeftTex     ("Left Eye Video",  2D)    = "black" {}
@@ -138,7 +141,8 @@ Shader "URP/RobotVideoSphere"
                     float tanHalfV  = _FovV > 0.0 ? tan(radians(_FovV * 0.5)) : tanHalfH / texAspect;
 
                     // _PrincipalOffset shifts the optical centre (maps to real-camera cx/cy
-                    // as (cx/width - 0.5, cy/height - 0.5); also a by-eye vertical calibration).
+                    // as (cx/width - 0.5, 0.5 - cy/height) — v runs bottom-up, cy from the
+                    // top; also a by-eye vertical calibration).
                     uv = float2(
                         0.5 + 0.5 * (dir.x / dir.z) / tanHalfH,
                         0.5 + 0.5 * (dir.y / dir.z) / tanHalfV
