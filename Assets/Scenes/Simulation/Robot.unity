@@ -259,6 +259,7 @@ GameObject:
   - component: {fileID: 102140851}
   - component: {fileID: 102140850}
   - component: {fileID: 102140854}
+  - component: {fileID: 102140855}
   m_Layer: 0
   m_Name: Robot
   m_TagString: Untagged
@@ -376,6 +377,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Robot
   _tokenSource: {fileID: 1135396813}
   _trackName: pose
+--- !u!114 &102140855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102140849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dfb84069d5084eff9d7fcd5ae1c8731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobotCameraCalibrationPublisher
+  _robot: {fileID: 102140854}
+  _leftCamera: {fileID: 456450123}
+  _rightCamera: {fileID: 2036361984}
+  _trackName: robot-camera
 --- !u!1 &456450119
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,20 +482,20 @@ Camera:
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
+  m_projectionMatrixMode: 2
   m_GateFitMode: 2
   m_FOVAxisMode: 0
   m_Iso: 200
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 50
+  m_FocalLength: 3.1252341
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
   m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
+  m_SensorSize: {x: 3.84, y: 2.16}
+  m_LensShift: {x: -0.00791375, y: 0.00321679}
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
@@ -487,7 +504,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 70
+  field of view: 38.12765
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1079,20 +1096,20 @@ Camera:
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
+  m_projectionMatrixMode: 2
   m_GateFitMode: 2
   m_FOVAxisMode: 0
   m_Iso: 200
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 17.137775
+  m_FocalLength: 3.1252341
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
   m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
+  m_SensorSize: {x: 3.84, y: 2.16}
+  m_LensShift: {x: -0.00791375, y: 0.00321679}
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
@@ -1101,7 +1118,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 70.00001
+  field of view: 38.12765
   orthographic: 0
   orthographic size: 5
   m_Depth: 0

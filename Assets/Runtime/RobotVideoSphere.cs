@@ -6,11 +6,8 @@ using UnityEngine;
 public class RobotVideoSphere : MonoBehaviour
 {
     // The camera publishes the lens model of the frames it is sending as a participant
-    // attribute under this key (see zed-open-capture-mac/livekit_stream/main.cpp).
-    // Attributes are room state, not a one-shot message, so it is there whether we join
-    // before or after the camera does.
-    private const string CalibrationAttribute = "camera.calibration";
-    private const int SupportedCalibrationVersion = 1;
+    // attribute (see CameraCalibration). Attributes are room state, not a one-shot
+    // message, so it is there whether we join before or after the camera does.
 
     [SerializeField] private Teleoperator _teleoperator;
     [SerializeField] private Renderer _target;
@@ -115,7 +112,7 @@ public class RobotVideoSphere : MonoBehaviour
 
         var attributes = participant.Attributes;
         if (attributes == null) return;
-        if (!attributes.TryGetValue(CalibrationAttribute, out var json) || string.IsNullOrEmpty(json)) return;
+        if (!attributes.TryGetValue(CameraCalibration.AttributeKey, out var json) || string.IsNullOrEmpty(json)) return;
 
         CameraCalibration calibration;
         try
@@ -133,10 +130,10 @@ public class RobotVideoSphere : MonoBehaviour
             Debug.LogWarning($"{nameof(RobotVideoSphere)}: incomplete calibration from {participant.Identity}: {json}");
             return;
         }
-        if (calibration.version != SupportedCalibrationVersion)
+        if (calibration.version != CameraCalibration.CurrentVersion)
         {
             Debug.LogWarning($"{nameof(RobotVideoSphere)}: calibration from {participant.Identity} is version " +
-                             $"{calibration.version}, expected {SupportedCalibrationVersion} — ignoring.");
+                             $"{calibration.version}, expected {CameraCalibration.CurrentVersion} — ignoring.");
             return;
         }
         if (calibration.width <= 0 || calibration.height <= 0 || calibration.left.fx <= 0f || calibration.left.fy <= 0f)
@@ -212,31 +209,5 @@ public class RobotVideoSphere : MonoBehaviour
         stream.Stop();
         stream.Dispose();
         stream = null;
-    }
-
-    //
-    // Wire format of the "camera.calibration" attribute. Field names are the JSON keys,
-    // so they follow the payload rather than C# convention. Pixel units, and cx/cy are
-    // measured from the image top-left (OpenCV).
-    //
-    [Serializable]
-    public class CameraCalibration
-    {
-        public int version;
-        public string track;      // track name prefix the calibration belongs to
-        public int width;         // per eye
-        public int height;
-        public bool rectified;    // frames are already undistorted and row-aligned
-        public float baseline_mm;
-        public EyeCalibration left;
-        public EyeCalibration right;
-    }
-
-    [Serializable]
-    public class EyeCalibration
-    {
-        public float fx, fy, cx, cy;
-        public float k1, k2, k3;  // radial distortion
-        public float p1, p2;      // tangential distortion
     }
 }
