@@ -15,9 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Simulation/Robot.unity
     guid: 04cd1e59f2665405999e476665bafc36
   - enabled: 0
-    path: Assets/Scenes/AR-Teleoperator.unity
-    guid: 246ffbe6faf1a43a0b3cb3a0f450eaf1
-  - enabled: 0
     path: Assets/Scenes/VR-Teleoperation.unity
     guid: 4a71287812840477c92c24c2f3e3cdaf
   m_configObjects:
